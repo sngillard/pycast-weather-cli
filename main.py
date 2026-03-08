@@ -3,6 +3,10 @@ from rich.table import Table
 import requests
 from datetime import datetime
 from zoneinfo import ZoneInfo
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
 
 console = Console()
 city = ""
@@ -28,7 +32,7 @@ if unit == "M":
 else:
   api_unit = "imperial"
 
-api_key = "8t518306o3b66f49626bf9e2c29fafe7"
+api_key = os.getenv("SHECODES_API_KEY")
 api_url = f"https://api.shecodes.io/weather/v1/forecast?query={city}&key={api_key}&units={api_unit}"
 response = requests.get(api_url)
 weather_info = response.json()
